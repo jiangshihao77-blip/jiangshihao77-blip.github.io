@@ -1114,6 +1114,20 @@ button.mini{display:block;width:100%}
    启动页与无背景页（引导/登录注册/首页/搜索/藏品详情/AR 相机/个人中心）没有 .wv/.pt，不受本轮影响。 */
 .deco{z-index:0}
 .deco .wv{left:50%!important;right:auto!important;top:9.5%!important;bottom:auto!important;width:116%!important;height:158px!important;transform:translateX(-50%)!important;object-fit:cover;object-position:center 38%;opacity:.35;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
+/* ===== 真机错位修复（本轮，用户反馈：手机端打开引导页错位）=====
+   现象（iPhone 实拍）：翻到引导三时，本页的竖排大标题「纹样千年」和右上「跳过」钮画到了手机框外、
+   压住上方的页面介绍卡；引导一的竖排标题还残留在手机屏内，和引导三的说明文字叠在一起。
+   原因：三张引导页是整屏定格构图（背景图 + 绝对定位的竖排标题 / 底部说明 / 跳过钮，一屏放完、本不需要滚动），
+   却套着普通页的滚动层（.fit 覆盖把 overflow 改成 overflow-y:auto，再加全局 -webkit-overflow-scrolling:touch 惯性滚动），
+   竖排大字又带大投影、跳过钮带 backdrop-filter 毛玻璃——这几样叠在滚动层里，手机 WebKit 会把图层画错参照系：
+   本页图层按页面（而不是手机屏）定位、上一页图层残留不清除。桌面 Chromium 审计不复现，真机才犯。
+   修法（只动引导页，构图与文案一字不改）：
+   1) 引导页改回不滚动的一屏定格（overflow:hidden），并加 contain:paint 把本页所有图层的绘制收进手机屏内，
+      谁也画不出去；内容本来就是一屏放完，关掉滚动不丢任何东西；
+   2) 跳过钮去掉 backdrop-filter 毛玻璃，改用更实的半透明深底（.5 → .66），压在照片上照样看得清，
+      同时去掉这个最容易让 iOS 图层脱离裁剪的触发点。 */
+.screen.ob2{overflow:hidden;contain:paint}
+.ob2 .skip-btn{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(24,13,6,.66)}
 </style>
 <script src="img-data-1.js"></script>
 <script src="img-data-2.js"></script>
