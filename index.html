@@ -3582,10 +3582,30 @@ renderNote(0);splashTimer=setTimeout(function(){if(current===0)goTo(1)},2600);
   });
 })();
 </script>
-<script>(function(){var M=window.__IMGS||{};var els=document.querySelectorAll('img[data-i]');for(var k=0;k<els.length;k++){var im=els[k],id=im.getAttribute('data-i');if(M[id])im.src=M[id];}var R=document.documentElement.style;
+<script>(function(){
+
+var M=window.__IMGS||{};
+var PH='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+var R=document.documentElement.style;
 R.setProperty('--bg0','url("' + M['i1'] + '")');
 R.setProperty('--bg1','url("' + M['i2'] + '")');
 R.setProperty('--bg2','url("' + M['i2'] + '")');
-R.setProperty('--bg3','url("' + M['i2'] + '")');})();</script>
+R.setProperty('--bg3','url("' + M['i2'] + '")');
+var realSrc=new WeakMap();
+var vis=new WeakMap();
+function isDU(s){return typeof s==='string'&&s.length>100&&s.indexOf('data:image/')===0;}
+function cur(im){return im.getAttribute('src')||'';}
+function getReal(im){if(realSrc.has(im))return realSrc.get(im);var id=im.getAttribute('data-i');if(id&&M[id])return M[id];return null;}
+function note(im){var s=cur(im);if(isDU(s))realSrc.set(im,s);}
+function wire(im){var s=cur(im);if(isDU(s)&&s!==getReal(im))note(im);var r=getReal(im);if(r&&(s===PH||s===''))im.src=r;}
+function unwire(im){var s=cur(im);if(isDU(s)){note(im);im.src=PH;}}
+var io=null;
+if('IntersectionObserver' in window){io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){var im=es[i].target;vis.set(im,!!es[i].isIntersecting);if(es[i].isIntersecting)wire(im);else unwire(im);}}, {rootMargin:'100px 0px 100px 0px'});}
+function observe(im){note(im);if(io)io.observe(im);else wire(im);}
+var all=document.querySelectorAll('img');for(var k=0;k<all.length;k++)observe(all[k]);
+var mo=new MutationObserver(function(rs){for(var r=0;r<rs.length;r++){var rec=rs[r];if(rec.type==='childList'){var ns=rec.addedNodes;for(var n=0;n<ns.length;n++){var nd=ns[n];if(nd.nodeType!==1)continue;if(nd.tagName==='IMG')observe(nd);var ims=nd.querySelectorAll?nd.querySelectorAll('img'):[];for(var j=0;j<ims.length;j++)observe(ims[j]);}}else if(rec.type==='attributes'&&rec.target.tagName==='IMG'){var im=rec.target;note(im);if(isDU(cur(im))&&vis.get(im)===false)unwire(im);}}});
+mo.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){var ims=document.querySelectorAll('img');for(var i=0;i<ims.length;i++)observe(ims[i]);}});
+})();</script>
 </body>
 </html>
