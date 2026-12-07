@@ -1362,12 +1362,9 @@ button.acct-row{cursor:pointer}
 [data-screen="34"] .ex-tag{font-size:10.5px;color:var(--muted);border:1px solid var(--line2);border-radius:4px;padding:2px 6px;line-height:1.3}
 </style>
 <script src="img-data-1.js"></script>
-<script src="img-data-2.js"></script>
 <script src="img-data-3.js"></script>
 <script src="img-data-4.js"></script>
 <script src="img-data-5.js"></script>
-<script src="img-data-6.js"></script>
-<script src="img-data-7.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -3643,11 +3640,34 @@ renderNote(0);splashTimer=setTimeout(function(){if(current===0)goTo(1)},2600);
   applyScheme(init.getAttribute("data-scheme"));
 })();
 </script>
-<script>(function(){var M=window.__IMGS||{};var els=document.querySelectorAll('img[data-i]');for(var k=0;k<els.length;k++){var im=els[k],id=im.getAttribute('data-i');if(M[id])im.src=M[id];}var R=document.documentElement.style;
-R.setProperty('--bg0','url("' + M['i1'] + '")');
-R.setProperty('--bg1','url("' + M['i2'] + '")');
-R.setProperty('--bg2','url("' + M['i2'] + '")');
-R.setProperty('--bg3','url("' + M['i2'] + '")');})();</script>
+<script>(function(){
+"use strict";
+var PH="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+var M=window.__IMGS=window.__IMGS||{};
+var CHUNK={"i0":1,"i1":1,"i2":1,"i3":1,"i4":1,"i5":1,"i6":1,"i7":1,"i8":1,"i9":1,"i10":1,"i11":1,"i12":1,"i13":1,"i14":1,"i15":1,"i16":1,"i17":1,"i18":1,"i19":1,"i20":1,"i21":1,"i22":1,"i23":1,"i24":1,"i25":1,"i26":1,"i27":2,"i28":2,"i29":2,"i30":2,"i31":2,"i32":3,"i33":3,"i34":3,"i35":3,"i36":3,"i37":3,"i38":3,"i39":3,"i40":4,"i41":4,"i42":4,"i43":4,"i44":4,"i45":4,"i46":4,"i47":4,"i48":4,"i49":4,"i50":4,"i51":5,"i52":5,"i53":5,"i54":5,"i55":5,"i56":5,"i57":5,"i58":5,"i59":5,"i60":5,"i61":5,"i62":5,"i63":5,"i64":5,"i65":5,"i66":5,"i67":5,"i68":5,"i69":5,"i70":5,"i71":5,"i72":6,"i73":6,"i74":6,"i75":6,"i76":6,"i77":6,"i78":6,"i79":6,"i80":6,"i81":6,"i82":6,"i83":6,"i84":6,"i85":6,"i86":6,"i87":6,"i88":6,"i89":6,"i90":6,"i91":6,"i92":6,"i93":6,"i94":6,"i95":6,"i96":6,"i97":6,"i98":6,"i99":6,"i100":6,"i101":6,"i102":6,"i103":6,"i104":6,"i105":7,"i106":7,"i107":7,"i108":7,"i109":7,"i110":7,"i111":7,"i112":7,"i113":7,"i114":7,"i115":7,"i116":7,"i117":7,"i118":7,"i119":7,"i120":7,"i121":7,"i122":7,"i123":7,"i124":7,"i125":7,"i126":7,"i127":7,"i128":7,"i129":7};
+var EAGER={1:1,3:1,4:1,5:1};
+var loaded={};
+var pending={};
+function ensureChunk(n,cb){if(EAGER[n]||loaded[n]){cb();return}if(pending[n]){pending[n].push(cb);return}pending[n]=[cb];var sc=document.createElement("script");sc.src="img-data-"+n+".js";sc.onload=function(){loaded[n]=1;var c=pending[n];pending[n]=null;for(var i=0;i<c.length;i++)c[i]()};sc.onerror=function(){pending[n]=null};document.head.appendChild(sc)}
+function isLive(im){var s=im.closest(".screen");if(s&&s.__tyLive)return true;var m=im.closest(".mini");if(m&&m.__tyLive)return true;return false}
+function wireImg(im){var id=im.getAttribute("data-i");if(!id||!CHUNK[id])return;var n=CHUNK[id];ensureChunk(n,function(){if(isLive(im)&&M[id])im.src=M[id]})}
+function wireEl(el){var imgs=el.querySelectorAll("img[data-i]");for(var i=0;i<imgs.length;i++)wireImg(imgs[i]);var all=el.querySelectorAll("img");for(var j=0;j<all.length;j++){var im=all[j];if(im.__tySrc&&im.getAttribute("src")===PH)im.src=im.__tySrc}}
+function unwireEl(el){var imgs=el.querySelectorAll("img[data-i]");for(var i=0;i<imgs.length;i++){var im=imgs[i];if(im.getAttribute("src")!==PH)im.src=PH}var all=el.querySelectorAll("img");for(var j=0;j<all.length;j++){var im2=all[j];if(im2.hasAttribute("data-i"))continue;var s=im2.getAttribute("src")||"";if(s.length>500&&s.indexOf("data:image/")===0){im2.__tySrc=s;im2.src=PH}}}
+function markLive(el){if(el.__tyLive)return;el.__tyLive=true;wireEl(el)}
+function markDead(el){el.__tyLive=false;unwireEl(el)}
+function isRealScreen(el){return el.classList&&el.classList.contains("screen")&&!el.closest(".clone")}
+var R=document.documentElement.style;
+if(M['i1'])R.setProperty('--bg0','url("' + M['i1'] + '")');
+if(M['i2'])R.setProperty('--bg1','url("' + M['i2'] + '")');
+if(M['i2'])R.setProperty('--bg2','url("' + M['i2'] + '")');
+if(M['i2'])R.setProperty('--bg3','url("' + M['i2'] + '")');
+var act=document.querySelectorAll(".screen.active");
+for(var a=0;a<act.length;a++){if(isRealScreen(act[a]))markLive(act[a])}
+var allSc=document.querySelectorAll(".screen");
+for(var q=0;q<allSc.length;q++){if(isRealScreen(allSc[q])&&!allSc[q].classList.contains("active"))markDead(allSc[q])}
+if("MutationObserver" in window){var mo=new MutationObserver(function(muts){for(var i=0;i<muts.length;i++){var t=muts[i].target;if(!isRealScreen(t))continue;if(t.classList.contains("active"))markLive(t);else markDead(t)}});mo.observe(document.documentElement,{attributes:true,attributeFilter:["class"],subtree:true})}else{var rs=document.querySelectorAll(".screen");for(var r=0;r<rs.length;r++){if(isRealScreen(rs[r]))markLive(rs[r])}}
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(entries){for(var i=0;i<entries.length;i++){var e=entries[i];if(e.isIntersecting)markLive(e.target);else markDead(e.target)}},{rootMargin:"600px 0px",threshold:0});var ms=document.querySelectorAll(".mini");for(var m=0;m<ms.length;m++)io.observe(ms[m])}else{var ms2=document.querySelectorAll(".mini");for(var m2=0;m2<ms2.length;m2++)markLive(ms2[m2])}
+})();</script>
 </body>
 
 </html>
